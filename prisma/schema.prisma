@@ -316,6 +316,7 @@ model User {
   emailVerifie       Boolean             @default(false) @map("email_verifie")
   dateCreation       DateTime            @default(now()) @map("date_creation")
   role               UserRole            @default(CLIENT)
+  preferredLanguage  String              @default("en") @map("preferred_language") @db.VarChar(5)
   admin              Admin?
   client             Client?
   TOTPSecret         TOTPSecret?

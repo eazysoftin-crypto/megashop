@@ -1,9 +1,10 @@
-"use client";
+  "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 
 // UI components
 import { toast } from "sonner";
@@ -18,16 +19,17 @@ import {
 const UserMenu = () => {
   const router = useRouter();
   const { data: session } = useSession();
+  const t = useTranslations();
 
   const handleLogout = async () => {
     try {
       await signOut({ redirect: false });
-      toast("Déconnexion réussie");
+      toast(t("messages.success"));
       router.push("/");
       router.refresh();
     } catch (error) {
       console.error("Logout failed:", error);
-      toast("Erreur lors de la déconnexion");
+      toast(t("messages.error"));
     }
   };
 
@@ -51,44 +53,44 @@ const UserMenu = () => {
           session.user.role === "ADMIN" ? (
             <>
               <DropdownMenuItem asChild>
-                <Link href="/admin/dashboard">Portail Admin</Link>
+                <Link href="/admin/dashboard">{t("admin.dashboard")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout}>
-                Se déconnecter
+                {t("auth.logout")}
               </DropdownMenuItem>
             </>
           ) : session.user.role === "VENDEUR" ? (
             <>
               <DropdownMenuItem asChild>
-                <Link href="/vendor/dashboard">Portail Vendeur</Link>
+                <Link href="/vendor/dashboard">{t("vendor.dashboard")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout}>
-                Se déconnecter
+                {t("auth.logout")}
               </DropdownMenuItem>
             </>
           ) : (
             <>
               <DropdownMenuItem asChild>
-                <Link href="/client/settings">Paramètres</Link>
+                <Link href="/client/settings">{t("client.settings")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/client/notifications">Notifications</Link>
+                <Link href="/client/notifications">{t("common.notifications")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/client/orders">Commandes</Link>
+                <Link href="/client/orders">{t("common.orders")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout}>
-                Se déconnecter
+                {t("auth.logout")}
               </DropdownMenuItem>
             </>
           )
         ) : (
           <>
             <DropdownMenuItem asChild>
-              <Link href="/auth/register">S&apos;inscrire</Link>
+              <Link href="/auth/register">{t("auth.signUp")}</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link href="/auth/login">Se connecter</Link>
+              <Link href="/auth/login">{t("auth.signIn")}</Link>
             </DropdownMenuItem>
           </>
         )}

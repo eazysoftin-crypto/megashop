@@ -13,6 +13,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "next-intl": "^3.24.1",
     "@auth/prisma-adapter": "^2.8.0",
     "@heroicons/react": "^2.2.0",
     "@openrouter/ai-sdk-provider": "^0.4.5",

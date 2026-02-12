@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 // Utils & Fonts
 import { cn } from "@/lib/utils";
@@ -9,8 +10,11 @@ import { integralCF } from "@/styles/fonts";
 // Components
 import CartBtn from "./CartBtn";
 import UserMenu from "./UserMenu";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const NavBar = async () => {
+  // Note: useTranslations is called in a Server Component context.
+  // For client components within this, pass translations as props.
   return (
     <nav className="flex max-w-frame mx-auto items-center justify-between py-2 px-4 xl:px-0">
       <div className="flex items-center">
@@ -35,6 +39,7 @@ const NavBar = async () => {
 
       {/* User Actions */}
       <div className="flex items-center gap-1 md:gap-2">
+        <LanguageSwitcher />
         <CartBtn />
         <UserMenu />
       </div>
